@@ -30,7 +30,7 @@ allow {
 # Fail closed for the protected table if no approved region is assigned.
 protected_table(t) { t.catalogName == "postgres"; t.schemaName == "public"; t.tableName == "credit_card_transactions_combined" }
 # Explicit allowlist; extend only after reviewing actual data values.
-approved_regions := {"US", "EU", "APAC"}
+approved_regions := {"NA", "EU", "APAC"}
 regions[r] { some r in approved_regions; input.context.identity.groups[_] == sprintf("/fraud/%s", [r]) }
 row_filters[{"expression": "FALSE"}] {
     not admin
