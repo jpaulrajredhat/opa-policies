@@ -38,12 +38,11 @@ test_admin_no_region_filter {
 
 card_resource := {
     "column": {
-        "table": {
-            "catalogName": "postgres",
-            "schemaName": "public",
-            "tableName": "credit_card_transactions_combined"
-        },
-        "columnName": "card_number"
+        "catalogName": "postgres",
+        "schemaName": "public",
+        "tableName": "credit_card_transactions_combined",
+        "columnName": "card_number",
+        "columnType": "varchar(20)"
     }
 }
 

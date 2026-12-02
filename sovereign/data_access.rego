@@ -12,7 +12,7 @@ member(root) { startswith(input.context.identity.groups[_], concat("", [root, "/
 catalog := input.action.resource.catalog.name
 catalog := input.action.resource.schema.catalogName
 catalog := input.action.resource.table.catalogName
-catalog := input.action.resource.column.table.catalogName
+catalog := input.action.resource.column.catalogName
 
 permitted_catalog { catalog == "iceberg"; member("/mortgage") }
 permitted_catalog { catalog == "postgres"; member("/fraud") }
@@ -47,6 +47,6 @@ row_filters[{"expression": expr}] {
 # NULL is type-compatible for masking, unlike a string literal for numeric IDs.
 column_masks := {"expression": "NULL"} {
     not admin
-    protected_table(input.action.resource.column.table)
+    protected_table(input.action.resource.column)
     input.action.resource.column.columnName in {"card_number", "customer_id"}
 }
